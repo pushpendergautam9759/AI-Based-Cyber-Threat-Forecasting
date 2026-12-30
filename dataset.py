@@ -22,9 +22,7 @@ from tensorflow.keras.losses import Huber
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 
 
-# ==========================================
 # 1. PROJECT CONFIGURATION
-# ==========================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -55,9 +53,9 @@ np.random.seed(SEED)
 tf.random.set_seed(SEED)
 
 
-# ==========================================
+
 # 2. LOAD TIME SERIES DATA
-# ==========================================
+
 
 print("\n" + "=" * 55)
 print("CYBER THREAT FORECASTING PROJECT")
@@ -105,9 +103,7 @@ print("\nTime Series Loaded Successfully")
 print("Total Rows:", len(df))
 
 
-# ==========================================
 # 3. REBUILD CAPTURE SESSIONS
-# ==========================================
 
 session_ranges = [
     ("2017-07-03 01:00", "2017-07-03 05:01"),
@@ -204,9 +200,7 @@ print(
 )
 
 
-# ==========================================
 # 4. CREATE TIME SERIES SEQUENCES
-# ==========================================
 
 X_train_list = []
 y_train_list = []
@@ -322,9 +316,8 @@ print("X_test:", X_test.shape)
 print("y_test:", y_test.shape)
 
 
-# ==========================================
 # 5. TARGET DISTRIBUTION
-# ==========================================
+
 
 def show_target_stats(name, values):
 
@@ -348,9 +341,8 @@ show_target_stats("VALIDATION", y_val)
 show_target_stats("TEST", y_test)
 
 
-# ==========================================
 # 6. FEATURE SCALING
-# ==========================================
+
 
 scaler = MinMaxScaler()
 
@@ -387,9 +379,7 @@ y_train_log = np.log1p(y_train)
 y_val_log = np.log1p(y_val)
 
 
-# ==========================================
 # 7. BUILD LSTM + ATTENTION MODEL
-# ==========================================
 
 inputs = Input(
     shape=(LOOKBACK, len(FEATURES))
@@ -437,9 +427,7 @@ print("\nMODEL SUMMARY")
 model.summary()
 
 
-# ==========================================
 # 8. MODEL TRAINING
-# ==========================================
 
 early_stopping = EarlyStopping(
     monitor="val_loss",
@@ -471,9 +459,7 @@ history = model.fit(
 )
 
 
-# ==========================================
 # 9. TEST PREDICTIONS
-# ==========================================
 
 test_loss, test_mae_log = model.evaluate(
     X_test,
@@ -508,9 +494,7 @@ predicted_flows = np.maximum(
 actual_flows = y_test.copy()
 
 
-# ==========================================
 # 10. BASELINE COMPARISON
-# ==========================================
 
 baseline_predictions = X_test[:, -1, 2].copy()
 
@@ -570,9 +554,7 @@ else:
     print("\nBaseline performed better than LSTM.")
 
 
-# ==========================================
 # 11. SESSION-WISE PERFORMANCE
-# ==========================================
 
 print("\nSESSION-WISE PERFORMANCE")
 print("=" * 55)
@@ -637,9 +619,7 @@ for sid in TEST_SESSIONS:
     )
 
 
-# ==========================================
 # 12. ACTUAL VS PREDICTED GRAPHS
-# ==========================================
 
 print("\nGENERATING ACTUAL VS PREDICTED GRAPHS")
 
@@ -700,9 +680,7 @@ for sid in TEST_SESSIONS:
     plt.show()
 
 
-# ==========================================
 # 13. TRAINING LOSS GRAPH
-# ==========================================
 
 plt.figure(figsize=(10, 5))
 
@@ -734,9 +712,7 @@ plt.tight_layout()
 plt.show()
 
 
-# ==========================================
 # 14. SAMPLE PREDICTIONS
-# ==========================================
 
 print("\nSAMPLE PREDICTIONS")
 print("=" * 55)
@@ -756,9 +732,8 @@ for i in range(min(20, len(actual_flows))):
 
 print("\nPROJECT EXECUTION COMPLETED")
 print("=" * 55)
-# ==========================================
+
 # 15. SAVE TRAINED MODEL
-# ==========================================
 
 MODEL_PATH = os.path.join(
     BASE_DIR,
