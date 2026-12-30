@@ -6,9 +6,8 @@ import pandas as pd
 import streamlit as st
 import tensorflow as tf
 
-# ==========================================
 # 1. CONFIGURATION
-# ==========================================
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -32,9 +31,7 @@ FEATURES = [
     "Malicious_Flows"
 ]
 
-# ==========================================
 # 2. PAGE CONFIGURATION
-# ==========================================
 
 st.set_page_config(
     page_title="AI Cyber Threat Forecasting",
@@ -49,9 +46,8 @@ st.caption(
 
 st.divider()
 
-# ==========================================
 # 3. LOAD MODEL AND DATA
-# ==========================================
+
 
 @st.cache_resource
 def load_trained_model():
@@ -88,9 +84,7 @@ def load_dataset():
     return data
 
 
-# ==========================================
 # 4. CHECK FILES
-# ==========================================
 
 required_files = [
     MODEL_PATH,
@@ -115,9 +109,7 @@ if missing_files:
     st.stop()
 
 
-# ==========================================
 # 5. LOAD RESOURCES
-# ==========================================
 
 try:
 
@@ -133,9 +125,8 @@ except Exception as error:
     st.stop()
 
 
-# ==========================================
 # 6. DATASET OVERVIEW
-# ==========================================
+
 
 st.header("📊 Dataset Overview")
 
@@ -178,9 +169,7 @@ st.write(
 st.divider()
 
 
-# ==========================================
 # TRAFFIC DISTRIBUTION
-# ==========================================
 
 st.subheader("📊 Traffic Distribution")
 
@@ -232,9 +221,7 @@ with col1:
 with col2:
     st.metric("Malicious Flows", f"{malicious_total:,}")
 
-# ==========================================
 # 8. LATEST PREDICTION
-# ==========================================
 
 st.divider()
 
@@ -311,9 +298,7 @@ col3.metric(
     f"{predicted_flows:.2f}"
 )
 
-# ==========================================
 # 9. DEMONSTRATION THREAT INDICATOR
-# ==========================================
 
 st.subheader("Threat Indicator")
 
@@ -345,9 +330,7 @@ st.info(
     "not a live network security alert."
 )
 
-# ==========================================
 # 10. SHOW LAST 10 MINUTES INPUT
-# ==========================================
 
 with st.expander("View Previous 10 Minutes Input Data"):
 
@@ -358,9 +341,7 @@ with st.expander("View Previous 10 Minutes Input Data"):
         use_container_width=True
     )
 
-# ==========================================
 # 11. GENERATE HISTORICAL PREDICTIONS
-# ==========================================
 
 @st.cache_data
 def create_historical_predictions(
@@ -437,9 +418,7 @@ def create_historical_predictions(
     return result
 
 
-# ==========================================
 # 12. ACTUAL VS PREDICTED GRAPH
-# ==========================================
 
 st.divider()
 
@@ -491,9 +470,7 @@ st.line_chart(
     height=400
 )
 
-# ==========================================
 # 13. MODEL PERFORMANCE
-# ==========================================
 
 st.divider()
 
@@ -549,9 +526,8 @@ else:
         "Test session predictions are unavailable."
     )
 
-# ==========================================
+
 # 14. MODEL INFORMATION
-# ==========================================
 
 st.divider()
 
@@ -586,9 +562,7 @@ with col2:
     - Optimizer: Adam
     """)
 
-# ==========================================
 # 15. FOOTER
-# ==========================================
 
 st.divider()
 
