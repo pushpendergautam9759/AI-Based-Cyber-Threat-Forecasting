@@ -5,9 +5,7 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 
-# ==========================================
 # 1. FILE PATHS
-# ==========================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -34,9 +32,7 @@ FEATURES = [
     "Malicious_Flows"
 ]
 
-# ==========================================
 # 2. CHECK REQUIRED FILES
-# ==========================================
 
 for path in [MODEL_PATH, SCALER_PATH, DATA_PATH]:
 
@@ -45,9 +41,7 @@ for path in [MODEL_PATH, SCALER_PATH, DATA_PATH]:
             f"Required file not found: {path}"
         )
 
-# ==========================================
 # 3. LOAD SAVED MODEL AND SCALER
-# ==========================================
 
 print("\nLoading trained model...")
 
@@ -61,9 +55,7 @@ scaler = joblib.load(
 
 print("Model loaded successfully.")
 
-# ==========================================
 # 4. LOAD DATASET
-# ==========================================
 
 df = pd.read_csv(DATA_PATH)
 
@@ -80,9 +72,7 @@ df = df.sort_values(
     ["Session_ID", "Time"]
 )
 
-# ==========================================
 # 5. SELECT LAST 10 MINUTES
-# ==========================================
 
 latest_session_id = df["Session_ID"].max()
 
@@ -116,9 +106,7 @@ print(
     ].to_string(index=False)
 )
 
-# ==========================================
 # 6. SCALE INPUT DATA
-# ==========================================
 
 scaled_data = scaler.transform(
     input_data
@@ -130,9 +118,7 @@ X_input = scaled_data.reshape(
     len(FEATURES)
 )
 
-# ==========================================
 # 7. PREDICT NEXT MINUTE
-# ==========================================
 
 prediction_log = model.predict(
     X_input,
@@ -148,9 +134,7 @@ predicted_flows = max(
     float(predicted_flows)
 )
 
-# ==========================================
 # 8. DISPLAY RESULT
-# ==========================================
 
 last_time = last_10_minutes["Time"].iloc[-1]
 
